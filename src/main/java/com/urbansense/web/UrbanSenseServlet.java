@@ -19,6 +19,7 @@ import java.util.UUID;
 public class UrbanSenseServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private static final String CSRF_TOKEN_ATTRIBUTE = "csrfToken";
+    private static final String SUCCESS_MESSAGE_ATTRIBUTE = "successMessage";
     private final ComplaintDAO dao = new ComplaintDAO();
 
     @Override
@@ -27,6 +28,9 @@ public class UrbanSenseServlet extends HttpServlet {
         try {
             request.setAttribute("complaints", dao.findAll());
             request.setAttribute(CSRF_TOKEN_ATTRIBUTE, createCsrfToken(request));
+            request.setAttribute(SUCCESS_MESSAGE_ATTRIBUTE,
+                    request.getSession(true).getAttribute(SUCCESS_MESSAGE_ATTRIBUTE));
+            request.getSession().removeAttribute(SUCCESS_MESSAGE_ATTRIBUTE);
             request.getRequestDispatcher("/WEB-INF/views/dashboard.jsp").forward(request, response);
         } catch (SQLException ex) {
             throw new ServletException("Unable to load complaints. Check MySQL configuration and database schema.", ex);
@@ -49,6 +53,7 @@ public class UrbanSenseServlet extends HttpServlet {
                         request.getParameter("title"), request.getParameter("category"),
                         request.getParameter("description"), request.getParameter("location"));
                 dao.create(complaint);
+                setSuccessMessage(request, "Complaint submitted successfully.");
             } else if ("status".equals(action)) {
                 int id = ComplaintValidator.complaintId(request.getParameter("id"));
                 String status = ComplaintValidator.status(request.getParameter("status"));
@@ -56,6 +61,7 @@ public class UrbanSenseServlet extends HttpServlet {
                     response.sendError(HttpServletResponse.SC_NOT_FOUND, "Complaint not found.");
                     return;
                 }
+                setSuccessMessage(request, "Complaint status updated successfully.");
             } else {
                 response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Unknown action.");
                 return;
@@ -81,5 +87,9 @@ public class UrbanSenseServlet extends HttpServlet {
         return expectedToken instanceof String expected && submittedToken != null
                 && MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8),
                 submittedToken.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private static void setSuccessMessage(HttpServletRequest request, String message) {
+        request.getSession(true).setAttribute(SUCCESS_MESSAGE_ATTRIBUTE, message);
     }
 }
