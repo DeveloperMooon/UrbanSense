@@ -1,0 +1,21 @@
+:root { --ink: #17243b; --muted: #66738a; --brand: #2156d8; --line: #e7ebf2; }
+body { background: #f4f7fb; color: var(--ink); font-family: Inter, "Segoe UI", Arial, sans-serif; }
+.urban-navbar { background: #142b50; }
+.hero { color: white; border-radius: 22px; background: linear-gradient(120deg, #16345f, #2865d9); box-shadow: 0 14px 32px rgba(25, 62, 125, .14); }
+.hero .lead { color: #e1eaff; max-width: 680px; }
+.eyebrow { font-size: .75rem; font-weight: 800; letter-spacing: .16em; color: #c4d7ff; }
+.stat-pill { display: inline-block; padding: .7rem 1rem; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: rgba(255,255,255,.12); font-weight: 700; }
+.panel { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 1.35rem; box-shadow: 0 8px 26px rgba(28, 46, 78, .045); }
+.form-control, .form-select { border-color: #dce3ee; padding-top: .65rem; padding-bottom: .65rem; }
+.form-control:focus, .form-select:focus { border-color: #7aa2ff; box-shadow: 0 0 0 .2rem rgba(33, 86, 216, .12); }
+.btn-urban { background: var(--brand); color: white; font-weight: 700; padding: .75rem 1rem; }
+.btn-urban:hover { background: #1745b6; color: white; }
+.table thead th { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; border-bottom-color: var(--line); }
+.table td { min-width: 105px; }
+.status { display: inline-block; padding: .35rem .6rem; border-radius: 999px; font-size: .76rem; font-weight: 700; white-space: nowrap; }
+.status.pending { color: #865a00; background: #fff1c7; }
+.status.progress { color: #1749a3; background: #e3edff; }
+.status.resolved { color: #146c43; background: #d9f5e6; }
+.empty-state { padding: 3rem 1rem; text-align: center; border: 1px dashed #cbd5e5; border-radius: 14px; }
+.empty-icon { display: inline-grid; place-items: center; width: 46px; height: 46px; margin-bottom: 1rem; color: #146c43; background: #d9f5e6; border-radius: 50%; font-size: 1.4rem; }
+@media (max-width: 576px) { .panel { padding: 1rem; } .navbar-text { font-size: .75rem; } }
