@@ -6,9 +6,9 @@ USE urbansense;
 
 CREATE TABLE IF NOT EXISTS complaints (
   id INT PRIMARY KEY AUTO_INCREMENT,
-  citizen_name VARCHAR(100) NOT NULL,
+  citizen_name VARCHAR(120) NOT NULL,
   category VARCHAR(60) NOT NULL,
-  description VARCHAR(1000) NOT NULL,
+  description VARCHAR(4000) NOT NULL,
   location VARCHAR(180) NOT NULL,
   priority ENUM('Low', 'Medium', 'High') DEFAULT 'Medium',
   status ENUM('Pending', 'In Progress', 'Resolved') DEFAULT 'Pending',

@@ -1,3 +1,4 @@
+
 # Project overview
 
 ## Problem
@@ -11,12 +12,13 @@ Browser form → `UrbanSenseServlet` → `ComplaintDAO` → `DBConnection` / JDB
 
 ## Database fields
 - `id`: auto-increment primary key
-- `title`: complaint title
+- `citizen_name`: complaint title (stored in this database column)
 - `category`: issue category
 - `description`: details
 - `location`: reported location
+- `priority`: Low, Medium, High
 - `status`: Pending, In Progress, Resolved
-- `created_at`, `updated_at`: timestamps
+- `created_at`: complaint creation timestamp
 
 ## Current scope
 This package is a starter academic prototype. It does not implement authentication, role-based access, email/SMS notifications, maps, AI, or IoT. Those should be described as future scope, not current features.
