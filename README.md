@@ -59,33 +59,21 @@ UrbanSense/
 - Apache Tomcat 10.1
 - Visual Studio Code or another Java IDE
 
+
 ## Database Setup
 
 1. Start MySQL Server.
-2. Open MySQL Workbench.
-3. Execute the following SQL:
+2. Open MySQL Workbench and connect to your local MySQL instance.
+3. Open the project's `database/schema.sql` file.
+4. Execute the complete SQL script using the lightning bolt button.
+5. Confirm that the `urbansense` database and `complaints` table have been created.
 
-```sql
-CREATE DATABASE IF NOT EXISTS urbansense;
+The `database/schema.sql` file contains the database creation script, table structure, and an optional sample complaint record.
 
-USE urbansense;
-
-CREATE TABLE IF NOT EXISTS complaints (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    citizen_name VARCHAR(100) NOT NULL,
-    category VARCHAR(60) NOT NULL,
-    description VARCHAR(1000) NOT NULL,
-    location VARCHAR(180) NOT NULL,
-    priority ENUM('Low','Medium','High') DEFAULT 'Medium',
-    status ENUM('Pending','In Progress','Resolved')
-        DEFAULT 'Pending',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-```
-
-**Note:** The application's complaint title is currently stored in the database's `citizen_name` column. This is the existing database-to-application mapping.
+**Note:** The application uses the `citizen_name` database column to store the complaint title.
 
 ## Database Configuration
+
 
 The application reads database credentials from environment variables.
 
@@ -94,7 +82,7 @@ Open PowerShell and configure:
 ```powershell
 $env:URBANSENSE_DB_URL="jdbc:mysql://localhost:3306/urbansense?useSSL=false&serverTimezone=UTC"
 $env:URBANSENSE_DB_USER="root"
-$env:URBANSENSE_DB_PASSWORD="YOUR_LOCAL_MYSQL_PASSWORD"
+$env:URBANSENSE_DB_PASSWORD="LOCAL_MYSQL_PASSWORD"
 ```
 
 Replace the password placeholder with your local MySQL password.
@@ -107,15 +95,16 @@ Do not upload real database credentials to GitHub.
 2. Open the UrbanSense project folder in VS Code.
 3. Make sure the folder contains `pom.xml`.
 4. Open the integrated terminal.
-5. Configure the MySQL environment variables.
-6. Ensure that the MySQL Server is running.
+5. Configure the MySQL environment variables in that terminal.
+6. Ensure that MySQL Server is running.
+7. Run `mvn clean verify`.
 
 ## Build the Project
 
 From the folder containing `pom.xml`, execute:
 
 ```powershell
-mvn clean package
+mvn clean verify
 ```
 
 The generated WAR file will be available at:
@@ -123,6 +112,8 @@ The generated WAR file will be available at:
 ```text
 target/UrbanSense.war
 ```
+
+`verify` compiles the application and runs the unit tests. Maven downloads dependencies to the local Maven cache; no database password is stored in the project.
 
 ## Run Using Apache Tomcat
 
@@ -161,11 +152,11 @@ The following operations have been tested locally:
 
 | Test | Result |
 |---|---|
-| MySQL database connection | Passed |
-| Complaint registration | Passed |
-| Complaint listing | Passed |
-| Complaint status update | Passed |
-| Data persistence after refresh | Passed |
+| Complaint validation unit tests | Run with `mvn test` |
+| MySQL database connection | Verify locally after configuring MySQL |
+| Complaint registration | Verify locally after deployment |
+| Complaint listing | Verify locally after deployment |
+| Complaint status update | Verify locally after deployment |
 
 Deletion functionality has not been verified.
 

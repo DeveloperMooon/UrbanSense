@@ -20,6 +20,10 @@
       <groupId>com.mysql</groupId><artifactId>mysql-connector-j</artifactId>
       <version>9.3.0</version>
     </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId>
+      <version>5.11.4</version><scope>test</scope>
+    </dependency>
   </dependencies>
   <build>
     <finalName>UrbanSense</finalName>
@@ -33,6 +37,10 @@
         <groupId>org.apache.maven.plugins</groupId><artifactId>maven-war-plugin</artifactId>
         <version>3.4.0</version>
         <configuration><failOnMissingWebXml>false</failOnMissingWebXml></configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.4</version>
       </plugin>
     </plugins>
   </build>

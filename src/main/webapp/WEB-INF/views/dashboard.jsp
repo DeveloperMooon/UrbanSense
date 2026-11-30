@@ -44,6 +44,7 @@
         <h2 class="h4 mb-3">Register a complaint</h2>
         <form method="post" action="<%= request.getContextPath() %>/complaints">
           <input type="hidden" name="action" value="create">
+          <input type="hidden" name="csrfToken" value="<%= esc((String) request.getAttribute("csrfToken")) %>">
           <div class="mb-3"><label class="form-label" for="title">Complaint title</label><input class="form-control" id="title" name="title" maxlength="120" required placeholder="e.g. Broken streetlight"></div>
           <div class="mb-3"><label class="form-label" for="category">Category</label>
             <select class="form-select" id="category" name="category" required>
@@ -51,7 +52,7 @@
             </select>
           </div>
           <div class="mb-3"><label class="form-label" for="location">Location</label><input class="form-control" id="location" name="location" maxlength="180" required placeholder="Sector / street / area"></div>
-          <div class="mb-3"><label class="form-label" for="description">Description</label><textarea class="form-control" id="description" name="description" rows="4" required placeholder="Describe the issue..."></textarea></div>
+          <div class="mb-3"><label class="form-label" for="description">Description</label><textarea class="form-control" id="description" name="description" rows="4" maxlength="4000" required placeholder="Describe the issue..."></textarea></div>
           <button class="btn btn-urban w-100" type="submit">Submit complaint</button>
         </form>
       </div>
@@ -76,7 +77,7 @@
                   <td><div><%= esc(c.getCategory()) %></div><div class="small text-secondary"><%= esc(c.getLocation()) %></div></td>
                   <td><span class="status <%= statusClass %>"><%= esc(c.getStatus()) %></span></td>
                   <td><form method="post" action="<%= request.getContextPath() %>/complaints" class="d-flex gap-1">
-                    <input type="hidden" name="action" value="status"><input type="hidden" name="id" value="<%= c.getId() %>">
+                    <input type="hidden" name="action" value="status"><input type="hidden" name="id" value="<%= c.getId() %>"><input type="hidden" name="csrfToken" value="<%= esc((String) request.getAttribute("csrfToken")) %>">
                     <select class="form-select form-select-sm" name="status" aria-label="New status">
                       <option <%= "Pending".equals(c.getStatus()) ? "selected" : "" %>>Pending</option>
                       <option <%= "In Progress".equals(c.getStatus()) ? "selected" : "" %>>In Progress</option>
